@@ -68,18 +68,8 @@ jobs:
     runs-on: self-hosted
     needs: test
     steps:
-      - name: Log in to Docker Hub
-        shell: powershell
-        env:
-          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
-          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
-        run: |
-          $user = $env:DOCKERHUB_USERNAME.Trim()
-          $token = $env:DOCKERHUB_TOKEN.Trim()
-          Write-Host "username length: $($env:DOCKERHUB_USERNAME.Length) (trimmed: $($user.Length))"
-          Write-Host "token length: $($env:DOCKERHUB_TOKEN.Length) (trimmed: $($token.Length))"
-          $token | docker login -u $user --password-stdin
-
+      # The self-hosted runner runs as the local user, which is already logged in
+      # to Docker Hub (docker login), so no login step is needed here.
       - name: Push image
         shell: powershell
         run: |
