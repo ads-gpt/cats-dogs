@@ -73,7 +73,12 @@ jobs:
         env:
           DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
           DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
-        run: $env:DOCKERHUB_TOKEN | docker login -u $env:DOCKERHUB_USERNAME --password-stdin
+        run: |
+          $user = $env:DOCKERHUB_USERNAME.Trim()
+          $token = $env:DOCKERHUB_TOKEN.Trim()
+          Write-Host "username length: $($env:DOCKERHUB_USERNAME.Length) (trimmed: $($user.Length))"
+          Write-Host "token length: $($env:DOCKERHUB_TOKEN.Length) (trimmed: $($token.Length))"
+          $token | docker login -u $user --password-stdin
 
       - name: Push image
         shell: powershell
