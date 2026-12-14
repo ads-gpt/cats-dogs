@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${APP_TITLE}</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: #1f2937;
+      background: linear-gradient(135deg, #fde7d9 0%, #dbeafe 100%);
+    }
+    h1 { margin: 0 0 8px; font-size: 2.5rem; }
+    .version {
+      margin-bottom: 32px;
+      padding: 4px 14px;
+      font-size: .85rem;
+      font-weight: 600;
+      color: #374151;
+      background: rgba(255,255,255,.7);
+      border-radius: 999px;
+    }
+    .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px; }
+    .card {
+      width: 240px;
+      padding: 28px 24px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.1);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0,0,0,.15); }
+    .emoji { font-size: 72px; line-height: 1; }
+    .count { margin: 12px 0 18px; font-size: 2.5rem; font-weight: 700; }
+    button {
+      width: 100%;
+      padding: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: filter .15s, transform .05s;
+    }
+    button:hover { filter: brightness(1.1); }
+    button:active { transform: scale(.97); }
+    .cats button { background: #f97316; }
+    .dogs button { background: #3b82f6; }
+    .note { margin-top: 28px; font-size: .8rem; color: #6b7280; }
+
+    .config {
+      margin-top: 32px;
+      width: 100%;
+      max-width: 548px;
+      padding: 20px 24px;
+      background: rgba(255,255,255,.85);
+      border-radius: 16px;
+      box-shadow: 0 4px 14px rgba(0,0,0,.08);
+    }
+    .config h2 { margin: 0 0 12px; font-size: 1rem; text-transform: uppercase; letter-spacing: .05em; color: #4b5563; }
+    .config dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; margin: 0; }
+    .config dt { font-weight: 600; color: #4b5563; }
+    .config dd { margin: 0; font-family: ui-monospace, Consolas, monospace; }
+    .config .secret dd { color: #b91c1c; }
+  </style>
+</head>
+<body>
+  <h1>${APP_TITLE}</h1>
+  <div class="version">Version: __VERSION__</div>
+  <div class="row">
+    <div class="card cats">
+      <div class="emoji">🐱</div>
+      <div class="count" id="cats">0</div>
+      <button onclick="vote('cats')">Vote Cats</button>
+    </div>
+    <div class="card dogs">
+      <div class="emoji">🐶</div>
+      <div class="count" id="dogs">0</div>
+      <button onclick="vote('dogs')">Vote Dogs</button>
+    </div>
+  </div>
+
+  <div class="config">
+    <h2>Injected configuration</h2>
+    <dl>
+      <dt>APP_ENV</dt><dd>${APP_ENV}</dd>
+      <dt>LOG_LEVEL</dt><dd>${LOG_LEVEL}</dd>
+    </dl>
+    <h2 style="margin-top:16px">Injected secret</h2>
+    <dl class="secret">
+      <dt>DB_USER</dt><dd>${DB_USER}</dd>
+      <dt>DB_PASSWORD</dt><dd>${DB_PASSWORD}</dd>
+    </dl>
+  </div>
+
+  <p class="note">Votes are stored in your browser.</p>
+
+  <script>
+    function get(k) { return parseInt(localStorage.getItem(k) || "0", 10); }
+    function render() {
+      document.getElementById("cats").textContent = get("cats");
+      document.getElementById("dogs").textContent = get("dogs");
+    }
+    function vote(k) { localStorage.setItem(k, get(k) + 1); render(); }
+    render();
+  </script>
+</body>
+</html>

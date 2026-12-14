@@ -1,0 +1,28 @@
+replicaCount: 2
+
+image:
+  repository: catsdogs
+  tag: v3
+  pullPolicy: Never
+
+service:
+  type: NodePort
+  port: 80
+  nodePort: 30080
+
+config:
+  appEnv: production
+  logLevel: info
+  appTitle: Cats vs Dogs
+
+secret:
+  dbUser: sample_user
+  dbPassword: sample_password
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 64Mi
+  limits:
+    cpu: 250m
+    memory: 128Mi
